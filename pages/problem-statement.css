@@ -1,0 +1,269 @@
+/* Problem statement — boxed cards with scroll reveal */
+.problem-section {
+  position: absolute;
+  top: 2866px;
+  left: 0;
+  width: 1440px;
+  min-height: 1240px;
+  padding: 48px 56px 64px;
+  box-sizing: border-box;
+  background: linear-gradient(165deg, #050505 0%, #0f1208 45%, #050505 100%);
+  overflow: hidden;
+}
+
+.problem-bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: problemGlowDrift 12s ease-in-out infinite alternate;
+}
+
+.problem-bg-glow--a {
+  width: 420px;
+  height: 420px;
+  top: -80px;
+  right: 120px;
+  background: rgba(121, 152, 5, 0.45);
+}
+
+.problem-bg-glow--b {
+  width: 320px;
+  height: 320px;
+  bottom: 40px;
+  left: -60px;
+  background: rgba(121, 152, 5, 0.25);
+  animation-delay: -4s;
+}
+
+@keyframes problemGlowDrift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(24px, 18px) scale(1.08);
+  }
+}
+
+.problem-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.problem-header {
+  max-width: 900px;
+}
+
+.problem-eyebrow {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 6px 14px;
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  background: rgba(121, 152, 5, 1);
+  border-radius: 999px;
+}
+
+.problem-title {
+  margin: 0;
+  font-family: 'Jockey One', sans-serif;
+  font-size: clamp(48px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.problem-lead {
+  margin: 14px 0 0;
+  max-width: 640px;
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.problem-card {
+  position: relative;
+  margin: 0;
+  padding: 24px 26px 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(121, 152, 5, 0.35);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.problem-card:hover {
+  transform: translateY(-6px) rotate(0.25deg);
+  border-color: rgba(121, 152, 5, 0.85);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(121, 152, 5, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.problem-card-emoji {
+  display: block;
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.problem-card-title {
+  margin: 0 0 14px;
+  font-family: 'Jockey One', sans-serif;
+  font-size: 28px;
+  line-height: 1.15;
+  color: rgba(121, 152, 5, 1);
+  text-transform: capitalize;
+}
+
+.problem-card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.problem-card-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.problem-card-list strong {
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.problem-card-list span {
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.problem-card--stats {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.problem-stats-tagline {
+  margin: 0 0 18px;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.problem-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.problem-stat-pill {
+  flex: 1;
+  min-width: 200px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(121, 152, 5, 0.15);
+  border: 1px dashed rgba(121, 152, 5, 0.55);
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.problem-card--stats:hover .problem-stat-pill {
+  transform: scale(1.02);
+}
+
+.problem-stat-value {
+  display: block;
+  font-family: 'Jockey One', sans-serif;
+  font-size: 36px;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.problem-stat-label {
+  display: block;
+  margin-top: 6px;
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(121, 152, 5, 1);
+}
+
+[data-problem-reveal] {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-problem-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.problem-header[data-problem-reveal] {
+  transform: translateX(-28px) translateY(12px);
+}
+
+.problem-header[data-problem-reveal].is-revealed {
+  transform: translateX(0) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-bg-glow {
+    animation: none;
+  }
+
+  [data-problem-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .problem-card:hover {
+    transform: none;
+  }
+}
